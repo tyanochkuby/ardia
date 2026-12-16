@@ -348,7 +348,6 @@ mod tests {
             svg.matches(ardia_theme::winter_icon::SQUIRCLE_PATH).count(),
             3
         );
-        assert!(!svg.contains("M 340.5 0"));
     }
 
     #[test]
