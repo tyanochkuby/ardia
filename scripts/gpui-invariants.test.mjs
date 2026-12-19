@@ -3956,3 +3956,10 @@ test("desktop restart follows the shared target and has no private launchers", (
       : read(path)), /shared restart waiter/);
   }
 });
+
+test("ardia-webkit does not depend on ardia-import-readers", () => {
+  const manifest = read("crates/ardia-webkit/Cargo.toml");
+  assert.doesNotMatch(manifest, /\bardia-import-readers\b/, "crates/ardia-webkit/Cargo.toml must depend on ardia-fs directly, not ardia-import-readers");
+  const offenders = rust("crates/ardia-webkit/src").filter((path) => /\bardia_import_readers\b/.test(withoutComments(read(path))));
+  assert.deepEqual(offenders, [], "crates/ardia-webkit must import filesystem helpers from ardia_fs directly");
+});
