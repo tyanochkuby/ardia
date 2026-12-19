@@ -4200,3 +4200,11 @@ test("sync retention windows handle the full range of millisecond clocks", () =>
     assert.doesNotMatch(production(read(path)), /\b(?:now\s*-\s*(?:HISTORY_(?:KEPT|WINDOW)_MS|since|at|wall|f\.at|state\.snapshot_at)|wall\s*-\s*now)\b/, path);
   }
 });
+
+test("the vector app icon clips and rims its tile with the native macOS 27 squircle", () => {
+  const [squircle, ...extra] = matches(read("crates/ardia-theme/src/winter_icon.rs"), /pub const SQUIRCLE_PATH: &str = "([^"]+)";/g);
+  assert.ok(squircle && !extra.length, "winter_icon.rs defines one SQUIRCLE_PATH");
+  for (const svg of ["assets/brand/ardia/source/app-icon.svg", "apps/site/src/assets/app-icon.svg"]) {
+    assert.equal(read(svg).split(`d="${squircle}"`).length - 1, 3, `${svg} must clip and stroke its tile with SQUIRCLE_PATH`);
+  }
+});
